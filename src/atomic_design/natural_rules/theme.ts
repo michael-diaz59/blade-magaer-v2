@@ -1,9 +1,10 @@
 import { createTheme } from "@mui/material/styles";
 import { getPaletteTokens } from "../sub_atomic_particles/palette.ts";
 import { typographyTokens } from "../sub_atomic_particles/typography.ts";
+import type { ThemeMode } from "./theme_modes.ts";
 
 
-export function getTheme(mode: "light" | "dark" | "light-medium-contrast" | "light-high-contrast" | "dark-medium-contrast" | "dark-high-contrast") {
+export function getTheme(mode: ThemeMode) {
 
   return createTheme({
 

@@ -1,12 +1,17 @@
 // src/store/index.ts
 import { configureStore } from "@reduxjs/toolkit";
-import themeReducer from "./themeSlice.ts";
 import { useDispatch, useSelector } from "react-redux";
 import type { TypedUseSelectorHook } from "react-redux";
+import themeSlice from "../../atomic_design/natural_rules/themeSlice";
+import authSlice from "../../security/events/authSlice";
+import userSliceRedux from "../../features/users/state/reduxToolkit/userSliceRedux";
 
+//configuracion del core de reducer y anexion de los slices
 export const store = configureStore({
   reducer: {
-    theme: themeReducer,
+    theme: themeSlice,
+     auth: authSlice,
+     user: userSliceRedux,
   },
 });
 

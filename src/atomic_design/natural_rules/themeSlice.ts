@@ -1,22 +1,39 @@
 import { createSlice } from "@reduxjs/toolkit";
+import { THEME_BASE_MODES, THEME_CONTRASTS, type ThemeBaseMode, type ThemeContrast } from "../../atomic_design/natural_rules/theme_modes";
+
+type ThemeState = {
+  mode: ThemeBaseMode;
+  contrast: ThemeContrast;
+};
+
+const isValidBaseMode = (value: string | null): value is ThemeBaseMode =>
+  value === THEME_BASE_MODES.LIGHT || value === THEME_BASE_MODES.DARK;
+
+const isValidContrast = (value: string | null): value is ThemeContrast =>
+  value === THEME_CONTRASTS.NORMAL ||
+  value === THEME_CONTRASTS.MEDIUM ||
+  value === THEME_CONTRASTS.HIGH;
 
 // 🔹 Determina el modo inicial (light o dark)
-const getInitialMode = (): "light" | "dark" => {
+const getInitialMode = (): ThemeBaseMode => {
   const saved = localStorage.getItem("themeMode");
-  if (saved === "light" || saved === "dark") return saved;
+
+  if (isValidBaseMode(saved)) return saved;
+
   return window.matchMedia("(prefers-color-scheme: dark)").matches
-    ? "dark"
-    : "light";
+    ? THEME_BASE_MODES.DARK
+    : THEME_BASE_MODES.LIGHT;
 };
 
-// 🔹 Determina el contraste inicial
-const getInitialContrast = (): "normal" | "medium" | "high" => {
+const getInitialContrast = (): ThemeContrast => {
   const saved = localStorage.getItem("themeContrast");
-  if (saved === "medium" || saved === "high") return saved;
-  return "normal";
+
+  if (isValidContrast(saved)) return saved;
+
+  return THEME_CONTRASTS.NORMAL;
 };
 
-const initialState = {
+const initialState: ThemeState = {
   mode: getInitialMode(),
   contrast: getInitialContrast(),
 };

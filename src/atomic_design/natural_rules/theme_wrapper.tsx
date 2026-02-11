@@ -1,40 +1,36 @@
-import { useAppSelector } from "../../store/redux/coreRedux.ts";
+
 import { getTheme } from "./theme.ts"
 import { ThemeProvider,CssBaseline } from "@mui/material";
 import { useEffect,useMemo  } from "react";
-//import { ScrollProvider } from "~/utilities/hooks/scroll_provider";
-import App from "../../App";
+import App from "../../routes/App.tsx";
+import { resolveThemeMode } from "./theme_modes.ts";
+import { ScrollProvider } from "../../core/hooks/scrolll/scroll_provider.tsx";
+import { useAppSelector } from "../../core/state/CoreRedux.ts";
 
 export default function ThemedAppWrapper() {
-
-  // 🔹 Leemos tanto el modo (light/dark) como el contraste (normal/medium/high)
   const { mode, contrast } = useAppSelector((state) => state.theme);
 
-  // 🔹 Derivamos el "modo completo" de la paleta, combinando ambos
-  const paletteMode = useMemo(() => {
-    if (contrast === "normal") return mode;
-    return `${mode}-${contrast}-contrast` as
-      | "light-medium-contrast"
-      | "light-high-contrast"
-      | "dark-medium-contrast"
-      | "dark-high-contrast";
-  }, [mode, contrast]);
+  const paletteMode = useMemo(
+    () => resolveThemeMode(mode, contrast),
+    [mode, contrast]
+  );
 
-  // 🔹 Generamos el tema según el modo y contraste combinados
-  const theme = useMemo(() => getTheme(paletteMode), [paletteMode]);
+  const theme = useMemo(
+    () => getTheme(paletteMode),
+    [paletteMode]
+  );
 
-  // 🔹 Guardamos en localStorage ambos valores
   useEffect(() => {
     localStorage.setItem("themeMode", mode);
     localStorage.setItem("themeContrast", contrast);
   }, [mode, contrast]);
 
-  return (
+   return (
     <ThemeProvider theme={theme}>
       <CssBaseline />
-      {/*<ScrollProvider>*/}
+      <ScrollProvider>
         <App />
-      {/*</ScrollProvider>*/}
+      </ScrollProvider>
     </ThemeProvider>
   );
 }
